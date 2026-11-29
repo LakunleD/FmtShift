@@ -22,11 +22,11 @@ jobs:
           - { runner: ubuntu-24.04-arm, arch: arm64 }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # git describe needs history and tags
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
 
@@ -42,7 +42,7 @@ jobs:
       - name: Build archive
         run: make dist VERSION="$(git describe --tags --always)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}
           path: dist/*.tar.gz*
@@ -66,11 +66,11 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends libvips42t64 libheif-plugin-libde265
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: testdata/images
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: linux-${{ matrix.arch }}
           path: dist
@@ -107,7 +107,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Source archive and formula
         id: src
@@ -136,12 +136,12 @@ jobs:
           brew tap-new local/fmtshift --no-git
           cp fmtshift.rb "$(brew --repository local/fmtshift)/Formula/"
           brew trust local/fmtshift || true
-          brew install --build-from-source local/fmtshift/fmtshift
+          brew install local/fmtshift/fmtshift
           brew test local/fmtshift/fmtshift
           brew audit --strict --new local/fmtshift/fmtshift
           fmtshift version
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: homebrew-formula
           path: fmtshift.rb
@@ -154,7 +154,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true
