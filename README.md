@@ -8,9 +8,9 @@ $ fmtshift convert IMG_0001.HEIC
 Converted IMG_0001.HEIC -> IMG_0001.jpg
 ```
 
-> **Status:** early development (pre-v0.1). File and folder conversion and
-> saved settings work; directory watching is planned. There are no release
-> binaries yet; see Installing below.
+> **Status:** v0.1, the first release. File and folder conversion and saved
+> settings work on macOS and Linux; directory watching and Windows support
+> are planned for v0.2.
 
 ## Supported formats
 
@@ -29,9 +29,6 @@ convert using their standard (SDR) image.
 
 FmtShift uses [libvips](https://www.libvips.org/) (with libheif) for image
 processing. Your package manager installs it; FmtShift does not bundle it.
-
-> The first release (v0.1.0) is in preparation. Until it is published, use
-> [Building from source](#building-from-source).
 
 **macOS** (Homebrew; also works with Homebrew on Linux):
 

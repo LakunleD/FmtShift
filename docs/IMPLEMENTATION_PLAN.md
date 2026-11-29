@@ -152,11 +152,14 @@ manager in both cases. See docs/RELEASING.md.
 - [x] Automate clean-environment tests: archives in clean `ubuntu:24.04`
   and `debian:trixie` containers with runtime packages only; formula install
   on macOS.
-- [ ] Run the release workflow as a dry run and fix anything it finds.
-- [ ] Create the `lakunled/homebrew-tap` repository.
-- [ ] Publish installation instructions, supported platforms, upgrade and
+- [x] Run the release workflow as a dry run and fix anything it finds
+  (macOS runners use bash 3.2; fixed in 218063a).
+- [x] Create the `lakunled/homebrew-tap` repository (with a formula test workflow).
+- [x] Publish installation instructions, supported platforms, upgrade and
   uninstall procedures (README).
-- [ ] Verify with real iPhone photos (normal, rotated, HDR) before tagging.
+- [ ] Verify with real iPhone photos (normal, rotated, HDR). Deferred to
+  after v0.1.0 (only a real HEIC screenshot was tested before release);
+  fixes go into v0.1.x.
 - [ ] Tag and publish v0.1.0 after review.
 
 Not in v0.1: macOS archives (Homebrew-linked binaries are not portable) and
