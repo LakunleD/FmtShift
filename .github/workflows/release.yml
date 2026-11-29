@@ -113,7 +113,8 @@ jobs:
         id: src
         run: |
           set -eu
-          repo="${GITHUB_REPOSITORY,,}"
+          # macOS runners use bash 3.2, which lacks ${var,,}; lowercase with tr.
+          repo=$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             # Homebrew infers the version from the tag archive name.
             url="https://github.com/${repo}/archive/refs/tags/${GITHUB_REF_NAME}.tar.gz"
