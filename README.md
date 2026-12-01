@@ -1,12 +1,31 @@
 # FmtShift
 
-FmtShift converts images on your own computer, for example iPhone HEIC photos
-to JPEG. Nothing is uploaded, and your original files are never modified.
+FmtShift is a free, open-source command-line tool for converting images
+between HEIC, JPEG, PNG and WebP. Everything happens on your own computer:
+nothing is uploaded, and your original files are never modified.
 
 ```console
-$ fmtshift convert IMG_0001.HEIC
-Converted IMG_0001.HEIC -> IMG_0001.jpg
+$ fmtshift convert screenshot.heic
+Converted screenshot.heic -> screenshot.jpg
 ```
+
+## Why FmtShift
+
+It started with a screenshot. macOS saved it as HEIC, and the person I sent
+it to couldn't open it. Converting it meant either an extra manual step or
+uploading it to an online converter, so I built a tool to do it locally.
+
+What started as a HEIC converter grew into a general-purpose one, because
+there was no reason to stop at HEIC. A few things I wanted to get right:
+
+- **Privacy:** images are processed entirely on your computer.
+- **Safety:** original images are never modified.
+- **Performance:** whole folders are converted in parallel.
+- **Image quality:** orientation and colour profiles are preserved.
+- **Simplicity:** no accounts, subscriptions or unnecessary configuration.
+
+Read the full story in the
+[announcement post](https://fmtshift.app/blog/2026/12/01/introducing-fmtshift/).
 
 > **Status:** v0.1, the first release. File and folder conversion and saved
 > settings work on macOS and Linux; directory watching and Windows support
